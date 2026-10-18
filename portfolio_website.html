@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damian Martinez | Mechanical Engineering Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Configuration & Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B1120',
+                            card: '#1E293B',
+                            primary: '#38BDF8', // Light blue/cyan for accents
+                            secondary: '#818CF8', // Indigo for secondary accents
+                            metallic: '#94A3B8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+
+        /* Fade-in Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        /* Metallic text gradient */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #38BDF8, #818CF8, #E2E8F0);
+        }
+
+        /* Card Hover Effects */
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(56, 189, 248, 0.15);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+        
+        .project-img-wrapper {
+            overflow: hidden;
+        }
+        .project-img-wrapper img {
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover .project-img-wrapper img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-brand-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-white">DM<span class="text-brand-primary">.</span></a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="text-gray-300 hover:text-brand-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Education & Exp</a>
+                        <a href="#projects" class="text-gray-300 hover:text-brand-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Projects & Leadership</a>
+                        <a href="#skills" class="text-gray-300 hover:text-brand-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        <a href="mailto:jdm203@ucsb.edu" class="border border-brand-primary/50 text-brand-primary hover:bg-brand-primary/10 transition-colors px-4 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background decorative elements -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-secondary/10 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full text-center md:text-left flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-3/5 fade-in">
+                <p class="text-brand-primary font-medium tracking-wide mb-3 uppercase text-sm">Portfolio 2026</p>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+                    <span class="block text-white">Damian Martinez</span>
+                </h1>
+                <h2 class="text-xl md:text-3xl text-gray-400 font-medium mb-8">
+                    <span class="text-gradient">Mechanical Engineering</span> | Robotics | Automation
+                </h2>
+                <p class="text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed mx-auto md:mx-0">
+                    Driven mechanical engineering student at UC Santa Barbara specializing in CAD design, automation, and thermal simulation. Passionate about building high-performance systems from the ground up.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="mailto:jdm203@ucsb.edu" class="inline-flex justify-center items-center px-8 py-4 border border-transparent text-base font-semibold rounded-lg text-brand-dark bg-brand-primary hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300">
+                        <i class="fas fa-envelope mr-2"></i> jdm203@ucsb.edu
+                    </a>
+                    <a href="https://www.linkedin.com/in/damian-mrtnz" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-8 py-4 border border-brand-primary/30 text-base font-semibold rounded-lg text-white bg-transparent hover:bg-brand-primary/10 transition-all duration-300">
+                        <i class="fab fa-linkedin mr-2 text-xl text-brand-primary"></i> LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Graphic (Abstract representation of engineering/CAD) -->
+            <div class="md:w-2/5 mt-16 md:mt-0 fade-in flex justify-center">
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <!-- Spinning metallic accents -->
+                    <div class="absolute inset-0 border-4 border-dashed border-brand-primary/20 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                    <div class="absolute inset-4 border-2 border-brand-secondary/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                    <div class="absolute inset-8 glass-panel rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(56,189,248,0.1)]">
+                        <i class="fas fa-cogs text-7xl text-brand-primary/80"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-brand-metallic hover:text-brand-primary transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Education & Experience Section -->
+    <section id="about" class="py-24 bg-[#0F172A]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Education -->
+                <div class="fade-in">
+                    <div class="flex items-center mb-8">
+                        <i class="fas fa-graduation-cap text-3xl text-brand-primary mr-4"></i>
+                        <h2 class="text-3xl font-bold text-white">Education</h2>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-8 relative overflow-hidden border-t-4 border-t-brand-primary">
+                        <h3 class="text-2xl font-bold text-white mb-2">University of California, Santa Barbara</h3>
+                        <p class="text-xl text-brand-primary mb-4">Bachelor of Science, Mechanical Engineering</p>
+                        <div class="flex items-center text-gray-400 mb-4">
+                            <i class="far fa-calendar-alt mr-2"></i>
+                            <span>Expected Graduation: June 2027</span>
+                        </div>
+                        <div class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Santa Barbara, CA</span>
+                        </div>
+                        
+                        <!-- Watermark Icon -->
+                        <i class="fas fa-university absolute -bottom-10 -right-10 text-9xl text-white opacity-5"></i>
+                    </div>
+                </div>
+
+                <!-- Work Experience -->
+                <div class="fade-in">
+                    <div class="flex items-center mb-8">
+                        <i class="fas fa-briefcase text-3xl text-brand-primary mr-4"></i>
+                        <h2 class="text-3xl font-bold text-white">Work Experience</h2>
+                    </div>
+                    
+                    <div class="glass-panel rounded-2xl p-8 relative overflow-hidden border-t-4 border-t-brand-secondary">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white mb-1">A&M Biomedical Inc.</h3>
+                                <p class="text-lg text-brand-secondary font-medium">Manufacturing Assistant & Packaging Coordinator</p>
+                            </div>
+                            <div class="text-left sm:text-right mt-2 sm:mt-0 text-sm text-gray-400">
+                                <span class="block bg-brand-dark/50 px-3 py-1 rounded-full mb-1 inline-block"><i class="far fa-calendar-alt mr-2"></i>June 2025 – Aug 2025</span>
+                                <span class="block"><i class="fas fa-map-marker-alt mr-2"></i>Laguna Hills, CA</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 text-gray-300 mt-6 marker:text-brand-secondary list-disc pl-5">
+                            <li class="leading-relaxed">Supported production of the mild® procedure device, a minimally invasive lumbar decompression system by Stryker, contributing to the delivery of FDA-regulated medical products.</li>
+                            <li class="leading-relaxed">Performed assembly of device components in a Class 5 cleanroom, ensuring strict compliance with quality control and contamination standards.</li>
+                            <li class="leading-relaxed">Executed packaging and shipment preparation of medical devices, maintaining accuracy in inventory tracking and regulatory documentation.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & Leadership Section -->
+    <section id="projects" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-sm font-bold tracking-widest text-brand-primary uppercase mb-3">Portfolio</h2>
+                <h3 class="text-4xl md:text-5xl font-extrabold text-white">Projects & Leadership</h3>
+                <div class="w-24 h-1 bg-gradient-to-r from-brand-primary to-brand-secondary mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <!-- CSS Grid for Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project Card 1 -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden flex flex-col h-full fade-in">
+                    <div class="project-img-wrapper h-56 relative border-b border-gray-700/50 bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=800" alt="Robotics System" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal">
+                        <div class="absolute top-4 right-4 bg-brand-dark/80 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-brand-primary rounded-full border border-brand-primary/30">
+                            Oct 2026 – Present
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="text-brand-secondary text-sm font-bold uppercase tracking-wider mb-1">Teledyne Space Imaging Capstone</p>
+                        <h4 class="text-2xl font-bold text-white mb-4">Robotics & Automation Engineer</h4>
+                        <ul class="text-gray-400 text-sm space-y-3 mb-6 flex-1 list-none">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Designing an automated robotic proof-of-concept system for precision epoxy backfill dispensing.</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Evaluating epoxy dynamics (squeeze flow, bond-line thickness) for high precision constraints.</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Developing Python-based machine vision software to locate assembly fiducials.</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Engineering custom tooling and fixturing for precision robotic arms integration.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Python</span>
+                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Machine Vision</span>
+                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Robotics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden flex flex-col h-full fade-in" style="transition-delay: 100ms;">
+                    <div class="project-img-wrapper h-56 relative border-b border-gray-700/50 bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1532983330958-4b24e96db831?auto=format&fit=crop&q=80&w=800" alt="Formula SAE Car Component" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal">
+                        <div class="absolute top-4 right-4 bg-brand-dark/80 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-brand-primary rounded-full border border-brand-primary/30">
+                            Sept 2024 – Present
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="text-brand-secondary text-sm font-bold uppercase tracking-wider mb-1">Gaucho Racing - Formula SAE</p>
+                        <h4 class="text-2xl font-bold text-white mb-4">Aerodynamics & Cooling Lead</h4>
+                        <ul class="text-gray-400 text-sm space-y-3 mb-6 flex-1 list-none">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Designing SOLIDWORKS CAD models for high-voltage battery pack and coldplate constraints.</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Conducting transient thermal simulations in ANSYS for cooling architectures.</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Authored Python scripts to parse temperature data and isolate sensor outliers.</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Leading aerodynamic nose cone geometry design and supervising a 5-member composite sub-team.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">SOLIDWORKS</span>
+                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">ANSYS FEA</span>
+                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Composites</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden flex flex-col h-full fade-in" style="transition-delay: 200ms;">
+                    <div class="project-img-wrapper h-56 relative border-b border-gray-700/50 bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800" alt="Hardware Electronics" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal">
+                        <div class="absolute top-4 right-4 bg-brand-dark/80 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-brand-primary rounded-full border border-brand-primary/30">
+                            Mar 2026 – June 2026
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <p class="text-brand-secondary text-sm font-bold uppercase tracking-wider mb-1">Autonomous Shopping Cart</p>
+                        <h4 class="text-2xl font-bold text-white mb-4">Hardware & CAD Engineer</h4>
+                        <ul class="text-gray-400 text-sm space-y-3 mb-6 flex-1 list-none">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Designed modular chassis and camera mounts in SOLIDWORKS (Factor of Safety: 2).</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Manufactured prototype via laser-cutting, 3D printing, and integrated Raspberry Pi 5 & ESP32.</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Engineered electrical wiring harness to power a 30 fps AI camera.</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Enabled real-time neural network color fingerprinting for hands-free navigation.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Hardware</span>
+                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Rapid Prototyping</span>
+                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Raspberry Pi</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-[#0F172A] border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Technical Proficiencies</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">A comprehensive toolkit spanning software simulation, physical fabrication, and programming logic.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Category 1 -->
+                <div class="glass-panel p-8 rounded-2xl border border-gray-700/50 fade-in text-center hover:border-brand-primary/50 transition-colors">
+                    <i class="fas fa-laptop-code text-4xl text-brand-primary mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-6">Software & Simulation</h3>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">SOLIDWORKS (CAD/FEA)</span>
+                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Autodesk Fusion</span>
+                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">ANSYS</span>
+                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">MATLAB</span>
+                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">LaTeX</span>
+                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Machine Vision</span>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="glass-panel p-8 rounded-2xl border border-gray-700/50 fade-in text-center hover:border-brand-primary/50 transition-colors" style="transition-delay: 100ms;">
+                    <i class="fas fa-tools text-4xl text-brand-primary mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-6">Machining & Fabrication</h3>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Manual Lathe</span>
+                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Milling</span>
+                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">GD&T</span>
+                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Composite Layup</span>
+                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Cleanroom Assembly</span>
+                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Rapid Prototyping</span>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="glass-panel p-8 rounded-2xl border border-gray-700/50 fade-in text-center hover:border-brand-primary/50 transition-colors" style="transition-delay: 200ms;">
+                    <i class="fas fa-terminal text-4xl text-brand-primary mb-6"></i>
+                    <h3 class="text-xl font-bold text-white mb-6">Programming Languages</h3>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="px-6 py-2 bg-cyan-900/30 text-cyan-300 rounded-full border border-cyan-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Python</span>
+                        <span class="px-6 py-2 bg-cyan-900/30 text-cyan-300 rounded-full border border-cyan-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Matlab</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0B1120] border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 text-center md:text-left">
+                <a href="#" class="text-2xl font-bold tracking-tighter text-white">DM<span class="text-brand-primary">.</span></a>
+                <p class="text-gray-500 text-sm mt-2">© 2026 Damian Martinez. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="mailto:jdm203@ucsb.edu" class="text-gray-400 hover:text-brand-primary transition-colors text-xl">
+                    <span class="sr-only">Email</span>
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/damian-mrtnz" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-brand-primary transition-colors text-xl">
+                    <span class="sr-only">LinkedIn</span>
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="tel:949-247-6903" class="text-gray-400 hover:text-brand-primary transition-colors text-xl">
+                    <span class="sr-only">Phone</span>
+                    <i class="fas fa-phone"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intersection Observer for Scroll Fade-In Animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Optional: Stop observing once faded in
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Navbar visual state on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-lg', 'border-b', 'border-gray-800');
+                    navbar.style.background = 'rgba(11, 17, 32, 0.9)';
+                } else {
+                    navbar.classList.remove('shadow-lg', 'border-b', 'border-gray-800');
+                    navbar.style.background = 'transparent';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
