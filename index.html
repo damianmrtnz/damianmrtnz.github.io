@@ -19,6 +19,7 @@
 
   <!-- Preload modal gallery images so they open instantaneously -->
   <link rel="preload" as="image" href="assets/gaucho-racing-aero-cad.png">
+  <link rel="preload" as="image" href="assets/gr26-ansys-thermal.png">
   <link rel="preload" as="image" href="assets/gr26-endplate-layup.png">
   <link rel="preload" as="image" href="assets/gr26-nose-cone-bulkheads.png">
   <link rel="preload" as="image" href="assets/gr26-nose-cone-plug.png">
@@ -1631,6 +1632,14 @@
       flex-direction: column;
     }
 
+    .gallery-item--full {
+      grid-column: 1 / -1;
+    }
+
+    .gallery-item--full .gallery-thumb {
+      aspect-ratio: 16 / 9;
+    }
+
     .gallery-thumb {
       position: relative;
       aspect-ratio: 16 / 10;
@@ -2387,6 +2396,13 @@
             },
             {
               type: 'image',
+              src: 'assets/gr26-ansys-thermal.png',
+              caption: 'ANSYS Thermal Simulation — Battery Cell Array (35.3–53.8 °C)',
+              contain: true,
+              fullWidth: true
+            },
+            {
+              type: 'image',
               src: 'assets/gr26-endplate-layup.png',
               caption: 'Endplate sandwich construction: Nomex honeycomb cores bonded onto carbon fiber skins during wet layup',
               contain: false
@@ -2408,16 +2424,6 @@
               src: 'assets/gr26-nose-cone-layup.png',
               caption: 'Resin wet layup across the nose cone composite mold',
               contain: true
-            },
-            {
-              type: 'placeholder',
-              title: 'Battery Coldplate CAD',
-              path: 'assets/coldplate-cad.png · 16:10'
-            },
-            {
-              type: 'placeholder',
-              title: 'ANSYS Thermal Simulation',
-              path: 'assets/ansys-thermal.png · 16:10'
             }
           ]
         },
@@ -2633,7 +2639,7 @@
             `;
           }
           return `
-            <div class="gallery-item">
+            <div class="gallery-item ${item.fullWidth ? 'gallery-item--full' : ''}">
               <div class="gallery-thumb ${item.contain ? 'gallery-thumb--contain' : ''}" role="button" tabindex="0" data-lightbox-src="${escapeHtml(item.src)}" data-lightbox-caption="${escapeHtml(item.caption)}" aria-label="View full size: ${escapeHtml(item.caption)}">
                 <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}">
               </div>
