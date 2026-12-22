@@ -19,6 +19,10 @@
 
   <!-- Preload modal gallery images so they open instantaneously -->
   <link rel="preload" as="image" href="assets/gaucho-racing-aero-cad.png">
+  <link rel="preload" as="image" href="assets/gr26-endplate-layup.png">
+  <link rel="preload" as="image" href="assets/gr26-nose-cone-bulkheads.png">
+  <link rel="preload" as="image" href="assets/gr26-nose-cone-plug.png">
+  <link rel="preload" as="image" href="assets/gr26-nose-cone-layup.png">
   <link rel="preload" as="image" href="assets/teledyne-xy-stage-cad.png">
   <link rel="preload" as="image" href="assets/teledyne-vision-diagram.png">
 
@@ -440,10 +444,10 @@
     .hero-grid {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      align-items: center;
-      gap: clamp(36px, 5.5vw, 72px);
+    }
+
+    .hero-grid > div {
+      max-width: 760px;
     }
 
     .hero-eyebrow {
@@ -1955,36 +1959,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Hero Media Slot: Replace with your portrait or CAD render -->
-        <div class="hero-media-wrap">
-          <div class="media-slot media-slot--hero" aria-label="Placeholder for hero portrait or CAD render">
-            <span class="corner tl" aria-hidden="true"></span>
-            <span class="corner tr" aria-hidden="true"></span>
-            <span class="corner bl" aria-hidden="true"></span>
-            <span class="corner br" aria-hidden="true"></span>
-
-            <!--
-              TO ADD YOUR PHOTO:
-              Save your image as assets/hero-portrait.jpg and replace this slot's inner HTML with:
-              <img src="assets/hero-portrait.jpg" alt="Damian Martinez" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-            -->
-            <div class="media-slot-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-            </div>
-            <span class="media-slot-tag">Hero Visual Slot</span>
-            <p class="media-slot-desc">Insert your portrait photo, lab shot, or favorite CAD render here.</p>
-            <span class="media-slot-path">assets/hero-portrait.jpg · 4:5</span>
-          </div>
-          <div class="hero-caption">
-            <span>Damian Martinez · Mechanical Engineering</span>
-            <span>UCSB</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2402,13 +2376,37 @@
             {
               type: 'image',
               src: 'assets/gaucho-racing-cover.png',
-              caption: 'Gaucho Racing #104 · Team Car (Shared Photo)',
+              caption: 'Gaucho Racing #104 · Team Car',
               contain: true
             },
             {
               type: 'image',
               src: 'assets/gaucho-racing-aero-cad.png',
-              caption: 'GR26 Full Aero Package CAD (Shared Team Render)',
+              caption: 'GR26 Full Aero Package CAD',
+              contain: true
+            },
+            {
+              type: 'image',
+              src: 'assets/gr26-endplate-layup.png',
+              caption: 'Endplate sandwich construction: Nomex honeycomb cores bonded onto carbon fiber skins during wet layup',
+              contain: false
+            },
+            {
+              type: 'image',
+              src: 'assets/gr26-nose-cone-bulkheads.png',
+              caption: 'Laser-cut wooden bulkheads (NC_Mold) for the nose cone plug',
+              contain: true
+            },
+            {
+              type: 'image',
+              src: 'assets/gr26-nose-cone-plug.png',
+              caption: 'Shaped XPS foam nose cone plug prior to surface sealing and layup',
+              contain: false
+            },
+            {
+              type: 'image',
+              src: 'assets/gr26-nose-cone-layup.png',
+              caption: 'Resin wet layup across the nose cone composite mold',
               contain: true
             },
             {
