@@ -26,7 +26,9 @@
   <link rel="preload" as="image" href="assets/gr26-nose-cone-layup.png">
   <link rel="preload" as="image" href="assets/teledyne-xy-stage-cad.png">
   <link rel="preload" as="image" href="assets/teledyne-vision-diagram.png">
-  <link rel="preload" as="image" href="assets/teledyne-vacuum-thumb.jpg">
+  <link rel="preload" as="image" href="assets/teledyne-vacuum-poster.jpg">
+  <link rel="preload" as="image" href="assets/teledyne-fiducial-poster.jpg">
+  <link rel="preload" as="image" href="assets/teledyne-robot-arm-poster.jpg">
 
   <style>
     /* ------------------------------------------------------------------
@@ -2551,19 +2553,21 @@
               contain: true
             },
             {
-              type: 'video-link',
-              thumb: 'assets/teledyne-vacuum-thumb.jpg',
-              url: 'https://www.youtube.com/watch?v=IKLXsZwzbGA',
+              type: 'video',
+              src: 'assets/teledyne-vacuum-demo.mp4',
+              poster: 'assets/teledyne-vacuum-poster.jpg',
               caption: 'Prototype E1: Vacuum Gripper Pickup Demo'
             },
             {
               type: 'video',
               src: 'assets/teledyne-fiducial-demo.mp4',
+              poster: 'assets/teledyne-fiducial-poster.jpg',
               caption: 'Prototype V0: OpenCV Fiducial Detection & Alignment Tracking'
             },
             {
               type: 'video',
               src: 'assets/teledyne-robot-arm-demo.mp4',
+              poster: 'assets/teledyne-robot-arm-poster.jpg',
               caption: 'Robot Arm Pick-and-Place Motion Demo'
             }
           ]
@@ -2729,7 +2733,7 @@
             return `
               <div class="gallery-item ${item.fullWidth ? 'gallery-item--full' : ''}">
                 <div class="gallery-video-wrap">
-                  <video class="gallery-video" src="${escapeHtml(item.src)}" controls playsinline preload="metadata" aria-label="${escapeHtml(item.caption)}"></video>
+                  <video class="gallery-video" src="${escapeHtml(item.src)}"${item.poster ? ` poster="${escapeHtml(item.poster)}"` : ''} controls playsinline preload="metadata" aria-label="${escapeHtml(item.caption)}"></video>
                 </div>
                 <div class="gallery-caption">
                   <span>${escapeHtml(item.caption)}</span>
