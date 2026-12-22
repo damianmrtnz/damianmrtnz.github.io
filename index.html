@@ -1,438 +1,2841 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Damian Martinez | Mechanical Engineering Portfolio</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Tailwind Configuration & Custom Styles -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#0B1120',
-                            card: '#1E293B',
-                            primary: '#38BDF8', // Light blue/cyan for accents
-                            secondary: '#818CF8', // Indigo for secondary accents
-                            metallic: '#94A3B8'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        body {
-            background-color: #0B1120;
-            color: #F8FAFC;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Damian Martinez — Mechanical Engineering Portfolio</title>
+  <meta name="description" content="Mechanical Engineering portfolio of Damian Martinez at UC Santa Barbara — CAD design, robotics, automation, thermal simulation, and rapid prototyping.">
+  <meta property="og:title" content="Damian Martinez — Mechanical Engineering Portfolio">
+  <meta property="og:description" content="Mechanical Engineering student at UC Santa Barbara specializing in CAD design, robotics, automation, and thermal simulation.">
+  <meta property="og:type" content="website">
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B1120; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155; 
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569; 
-        }
+  <!-- Inline SVG Favicon (prevents /favicon.ico 404) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0d12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338bdf8' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%23f1f5f9'%3EDM%3Ctspan fill='%2338bdf8'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 
-        /* Fade-in Animation Classes */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+  <!-- Google Fonts: Space Grotesk + Inter + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-        /* Glassmorphism utilities */
-        .glass-panel {
-            background: rgba(30, 41, 59, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(148, 163, 184, 0.1);
-        }
+  <!-- Preload modal gallery images so they open instantaneously -->
+  <link rel="preload" as="image" href="assets/gaucho-racing-aero-cad.png">
+  <link rel="preload" as="image" href="assets/teledyne-xy-stage-cad.png">
+  <link rel="preload" as="image" href="assets/teledyne-vision-diagram.png">
 
-        /* Metallic text gradient */
-        .text-gradient {
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-image: linear-gradient(to right, #38BDF8, #818CF8, #E2E8F0);
-        }
+  <style>
+    /* ------------------------------------------------------------------
+       Design Tokens — Precision Slate & Dark Graphite
+       ------------------------------------------------------------------ */
+    :root {
+      --bg: #0a0d12;
+      --bg-alt: #0e131b;
+      --surface: #111722;
+      --surface-hover: #161e2c;
+      --surface-inset: #0c1017;
+      --border: rgba(226, 232, 240, 0.09);
+      --border-strong: rgba(226, 232, 240, 0.2);
 
-        /* Card Hover Effects */
-        .project-card {
-            transition: all 0.3s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(56, 189, 248, 0.15);
-            border-color: rgba(56, 189, 248, 0.3);
-        }
-        
-        .project-img-wrapper {
-            overflow: hidden;
-        }
-        .project-img-wrapper img {
-            transition: transform 0.5s ease;
-        }
-        .project-card:hover .project-img-wrapper img {
-            transform: scale(1.05);
-        }
-    </style>
+      --text: #f3f6fa;
+      --text-body: #c5d0de;
+      --text-muted: #8b98aa;
+      --text-dim: #64748b;
+
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --cyan-border: rgba(56, 189, 248, 0.3);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.12);
+      --blue-border: rgba(96, 165, 250, 0.28);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.11);
+      --amber-border: rgba(245, 158, 11, 0.3);
+
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.1);
+      --teal-border: rgba(45, 212, 191, 0.28);
+      --emerald: #10b981;
+
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --container: 1180px;
+      --nav-height: 68px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Subtle film-grain overlay for tactile surface depth */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: var(--cyan);
+      color: #081018;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #263142; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #36455c; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 4vw, 36px);
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* ------------------------------------------------------------------
+       Sticky Header & Scroll Progress Bar
+       ------------------------------------------------------------------ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      height: var(--nav-height);
+      background: rgba(10, 13, 18, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .site-header.scrolled {
+      background: rgba(10, 13, 18, 0.94);
+      border-bottom-color: rgba(226, 232, 240, 0.14);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--teal));
+      transition: width 80ms linear;
+      pointer-events: none;
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .brand-dot { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      position: relative;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-block: 6px;
+      transition: color var(--transition);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--cyan);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+    }
+
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-resume-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border: 1px solid var(--cyan-border);
+      background: rgba(56, 189, 248, 0.06);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .nav-resume-btn:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* Mobile Hamburger */
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      z-index: 55;
+      background: rgba(12, 16, 23, 0.98);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 18px clamp(20px, 4vw, 36px) 24px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer .nav-link {
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .mobile-drawer .nav-resume-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px;
+      text-align: center;
+    }
+
+    /* ------------------------------------------------------------------
+       Buttons
+       ------------------------------------------------------------------ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 13px 20px;
+      border-radius: var(--radius-sm);
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #06131f;
+      font-weight: 600;
+      border: 1px solid var(--cyan);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      border-color: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(17, 23, 34, 0.75);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: rgba(226, 232, 240, 0.34);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-body);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      transform: translateY(-2px);
+    }
+
+    /* ------------------------------------------------------------------
+       Hero Section
+       ------------------------------------------------------------------ */
+    .hero {
+      position: relative;
+      min-height: min(100svh, 860px);
+      padding-top: calc(var(--nav-height) + 48px);
+      padding-bottom: 64px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Subtle atmospheric lighting (restrained cyan & faint slate warmth) */
+    .hero-atmosphere {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .hero-atmosphere::before {
+      content: "";
+      position: absolute;
+      top: -18%;
+      left: -8%;
+      width: 58vw;
+      height: 58vw;
+      max-width: 720px;
+      max-height: 720px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(14, 165, 233, 0.03) 42%, transparent 72%);
+      filter: blur(42px);
+    }
+
+    .hero-atmosphere::after {
+      content: "";
+      position: absolute;
+      bottom: -24%;
+      right: -6%;
+      width: 48vw;
+      height: 48vw;
+      max-width: 600px;
+      max-height: 600px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.07) 0%, rgba(245, 158, 11, 0.03) 48%, transparent 72%);
+      filter: blur(48px);
+    }
+
+    /* Subtle CAD drafting schematic SVG watermark */
+    .hero-blueprint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.065;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: center;
+      gap: clamp(36px, 5.5vw, 72px);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background: var(--cyan);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6.2vw, 4.9rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .hero-title span.accent-dot {
+      color: var(--cyan);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: clamp(0.82rem, 1.25vw, 0.94rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-bio {
+      font-size: clamp(1rem, 1.3vw, 1.1rem);
+      line-height: 1.72;
+      color: var(--text-body);
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hero-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .hero-meta-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Hero Portrait Placeholder Frame (4:5) */
+    .hero-media-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 390px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .media-slot {
+      position: relative;
+      width: 100%;
+      background:
+        linear-gradient(155deg, rgba(22, 30, 44, 0.85), rgba(11, 15, 22, 0.95));
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      color: var(--text-muted);
+      overflow: hidden;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .media-slot--hero {
+      aspect-ratio: 4 / 5;
+    }
+
+    .media-slot--card {
+      aspect-ratio: 16 / 10;
+      border-radius: 0;
+      border: 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+
+    .media-slot--gallery {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    /* Subtle drafting corner brackets inside placeholder slots */
+    .media-slot .corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: rgba(56, 189, 248, 0.45);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .media-slot .corner.tl { top: 12px; left: 12px; border-width: 1.5px 0 0 1.5px; }
+    .media-slot .corner.tr { top: 12px; right: 12px; border-width: 1.5px 1.5px 0 0; }
+    .media-slot .corner.bl { bottom: 12px; left: 12px; border-width: 0 0 1.5px 1.5px; }
+    .media-slot .corner.br { bottom: 12px; right: 12px; border-width: 0 1.5px 1.5px 0; }
+
+    .media-slot-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(56, 189, 248, 0.06);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    .media-slot-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .media-slot-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      max-width: 240px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .media-slot-path {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .hero-caption {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-inline: 2px;
+    }
+
+    /* ------------------------------------------------------------------
+       Shared Section Headers
+       ------------------------------------------------------------------ */
+    .section {
+      padding-block: clamp(72px, 9vw, 108px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section--alt {
+      background: var(--bg-alt);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px 28px;
+      margin-bottom: clamp(32px, 4vw, 44px);
+    }
+
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .section-underline {
+      width: 36px;
+      height: 2.5px;
+      background: var(--cyan);
+      border-radius: 2px;
+    }
+
+    .section-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ------------------------------------------------------------------
+       Projects Grid
+       ------------------------------------------------------------------ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Featured full-width horizontal card (01) */
+    .project-card--featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    }
+
+    .project-media {
+      position: relative;
+      background: var(--surface-inset);
+      overflow: hidden;
+      min-height: 240px;
+    }
+
+    .project-card--featured .project-media {
+      min-height: 310px;
+    }
+
+    .project-card:not(.project-card--featured) .project-media {
+      aspect-ratio: 16 / 10;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-media img {
+      transform: scale(1.035);
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ecfdf5;
+      background: rgba(10, 13, 18, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .status-badge--inline {
+      position: static;
+      margin-left: auto;
+      padding: 3px 9px;
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      animation: statusPulse 2.2s ease-out infinite;
+    }
+
+    @keyframes statusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .project-body {
+      padding: clamp(22px, 3vw, 30px);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .project-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-body);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tag--cyan {
+      color: #7dd3fc;
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+    }
+
+    .tag--blue {
+      color: #93c5fd;
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .tag--amber {
+      color: #fcd34d;
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .tag--teal {
+      color: #5eead4;
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .project-card--featured .project-title {
+      font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+    }
+
+    .project-summary {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .project-role {
+      color: var(--text-dim);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .project-actions-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .project-demo-link {
+      color: var(--teal);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .project-demo-link:hover {
+      color: #99f6e4;
+      text-decoration: underline;
+    }
+
+    .project-inspect {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 0;
+      transition: color var(--transition), transform var(--transition);
+    }
+
+    .project-card:hover .project-inspect,
+    .project-inspect:hover {
+      color: var(--cyan);
+      transform: translateX(2px);
+    }
+
+    /* ------------------------------------------------------------------
+       Technical Skills Matrix
+       ------------------------------------------------------------------ */
+    .skills-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 18px 28px;
+      padding: 24px 28px;
+      align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-row:last-child {
+      border-bottom: 0;
+    }
+
+    .skill-category {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding-top: 6px;
+    }
+
+    .skill-bar {
+      width: 3px;
+      height: 18px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .skill-category--cyan { color: #7dd3fc; }
+    .skill-category--cyan .skill-bar { background: var(--cyan); }
+
+    .skill-category--amber { color: #fcd34d; }
+    .skill-category--amber .skill-bar { background: var(--amber); }
+
+    .skill-category--teal { color: #5eead4; }
+    .skill-category--teal .skill-bar { background: var(--teal); }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-chip {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-inset);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-1px);
+      background: var(--surface-hover);
+    }
+
+    .skill-chip--cyan:hover { border-color: var(--cyan-border); }
+    .skill-chip--amber:hover { border-color: var(--amber-border); }
+    .skill-chip--teal:hover { border-color: var(--teal-border); }
+
+    /* ------------------------------------------------------------------
+       Experience & Education
+       ------------------------------------------------------------------ */
+    .exp-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .exp-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .col-pill {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 5px;
+      border: 1px solid;
+    }
+
+    .col-pill--cyan {
+      color: #7dd3fc;
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+    }
+
+    .col-pill--amber {
+      color: #fcd34d;
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .col-pill--teal {
+      color: #5eead4;
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .exp-card:hover {
+      background: var(--surface-hover);
+    }
+
+    .exp-card--cyan { border-left-color: var(--cyan); }
+    .exp-card--amber { border-left-color: var(--amber); }
+    .exp-card--teal { border-left-color: var(--teal); }
+
+    .exp-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .exp-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .org-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: #0b0f16;
+      display: grid;
+      place-items: center;
+    }
+
+    .org-logo--wide {
+      width: 68px;
+      background: #ffffff;
+      padding: 4px;
+    }
+
+    .org-logo--round {
+      border-radius: 50%;
+    }
+
+    .org-logo--ucsb {
+      background: #003660;
+    }
+
+    .org-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .org-logo--wide img {
+      object-fit: contain;
+    }
+
+    .org-monogram {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+    }
+
+    .exp-org {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .exp-role {
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .exp-role--cyan { color: #7dd3fc; }
+    .exp-role--amber { color: #fcd34d; }
+    .exp-role--teal { color: #5eead4; }
+
+    .exp-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.55;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .exp-meta .loc {
+      color: var(--teal);
+      display: block;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-body);
+    }
+
+    .exp-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text-dim);
+    }
+
+    .exp-card--cyan .exp-bullets li::before { background: rgba(56, 189, 248, 0.7); }
+    .exp-card--amber .exp-bullets li::before { background: rgba(245, 158, 11, 0.75); }
+
+    /* Education card stacked neatly in left column */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .edu-card:hover {
+      background: var(--surface-hover);
+    }
+
+    .edu-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .edu-school {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .edu-degree {
+      font-size: 0.88rem;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .edu-meta strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ------------------------------------------------------------------
+       Contact Section & Footer
+       ------------------------------------------------------------------ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 32px 64px;
+      align-items: start;
+    }
+
+    .contact-intro {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 340px;
+      margin-top: 14px;
+      line-height: 1.65;
+    }
+
+    .contact-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 6px;
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition), padding-inline var(--transition), border-color var(--transition);
+    }
+
+    .contact-row:hover {
+      background: rgba(56, 189, 248, 0.04);
+      padding-inline: 12px;
+      border-bottom-color: var(--cyan-border);
+    }
+
+    .contact-key {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .contact-val {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      word-break: break-all;
+    }
+
+    .contact-arrow {
+      color: var(--cyan);
+      transition: transform var(--transition);
+    }
+
+    .contact-row:hover .contact-arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .site-footer {
+      padding-block: 28px;
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    /* ------------------------------------------------------------------
+       Modals (Project Detail & Resume PDF Preview)
+       ------------------------------------------------------------------ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 28px);
+      background: rgba(5, 7, 11, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 180ms ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #0d121a;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      animation: slideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-dialog--resume {
+      max-width: 860px;
+      height: 86vh;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #0f151f;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-back {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color var(--transition);
+    }
+
+    .modal-back:hover { color: var(--text); }
+
+    .modal-nav-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-counter {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .modal-ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-body);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .modal-ctrl-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--cyan-border);
+      color: var(--text);
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--text-body);
+      font-size: 1.05rem;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .modal-scroll {
+      overflow-y: auto;
+      padding: clamp(20px, 3vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .modal-hero {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 220px;
+      display: flex;
+      align-items: flex-end;
+      background: var(--surface-inset);
+    }
+
+    .modal-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.4;
+    }
+
+    .modal-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 13, 18, 0.94) 10%, rgba(10, 13, 18, 0.45) 100%);
+    }
+
+    .modal-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(20px, 3vw, 28px);
+      width: 100%;
+    }
+
+    .modal-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    .modal-hero-sub {
+      font-size: 0.92rem;
+      color: var(--text-body);
+    }
+
+    .modal-hero-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .modal-card-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-card-title small {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--text-dim);
+    }
+
+    .modal-overview-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .modal-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .modal-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-body);
+    }
+
+    .modal-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.64em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .glance-item {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .glance-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .glance-value {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-inset);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #101620;
+    }
+
+    .gallery-thumb--contain {
+      background: radial-gradient(circle at center, #1f2937 0%, #0f1520 100%);
+      padding: 14px;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-thumb--contain img {
+      object-fit: contain;
+    }
+
+    .gallery-thumb:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-caption {
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Resume modal body */
+    .resume-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-inset);
+      overflow: hidden;
+    }
+
+    .resume-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #1a202c;
+    }
+
+    .resume-missing {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      gap: 14px;
+    }
+
+    .resume-missing code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .resume-missing p {
+      max-width: 440px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .resume-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+      padding: 28px;
+      background: rgba(4, 6, 10, 0.94);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: min(1100px, 92vw);
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #101620;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-body);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(17, 23, 34, 0.8);
+      color: var(--text);
+      font-size: 1.3rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ------------------------------------------------------------------
+       Responsive Breakpoints
+       ------------------------------------------------------------------ */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .hero-media-wrap {
+        max-width: 340px;
+      }
+
+      .project-card--featured {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card--featured .project-media {
+        min-height: 240px;
+        aspect-ratio: 16 / 9;
+      }
+
+      .exp-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .glance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .edu-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .edu-right {
+        text-align: left;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-card-head {
+        flex-direction: column;
+      }
+
+      .exp-meta {
+        text-align: left;
+      }
+
+      .contact-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .modal-nav-controls .modal-counter {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-brand-primary selection:text-brand-dark">
+<body>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 glass-panel border-b-0 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <div class="flex-shrink-0">
-                    <a href="#" class="text-2xl font-bold tracking-tighter text-white">DM<span class="text-brand-primary">.</span></a>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#about" class="text-gray-300 hover:text-brand-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Education & Exp</a>
-                        <a href="#projects" class="text-gray-300 hover:text-brand-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Projects & Leadership</a>
-                        <a href="#skills" class="text-gray-300 hover:text-brand-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">Skills</a>
-                        <a href="mailto:jdm203@ucsb.edu" class="border border-brand-primary/50 text-brand-primary hover:bg-brand-primary/10 transition-colors px-4 py-2 rounded-md text-sm font-medium">Contact</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
+  <!-- Header & Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="navBrand">DAMIAN MARTINEZ<span class="brand-dot">.</span></a>
 
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+        <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        <button type="button" class="nav-resume-btn" id="openResumeNavBtn">Resume</button>
+      </nav>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="#projects" class="nav-link" data-mobile-link>Projects</a>
+    <a href="#skills" class="nav-link" data-mobile-link>Skills</a>
+    <a href="#experience" class="nav-link" data-mobile-link>Experience</a>
+    <a href="#contact" class="nav-link" data-mobile-link>Contact</a>
+    <button type="button" class="nav-resume-btn" id="openResumeMobileBtn">Resume (PDF)</button>
+  </div>
+
+  <main id="top">
     <!-- Hero Section -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-        <!-- Background decorative elements -->
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-secondary/10 rounded-full blur-[100px] pointer-events-none"></div>
-        
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full text-center md:text-left flex flex-col md:flex-row items-center justify-between">
-            <div class="md:w-3/5 fade-in">
-                <p class="text-brand-primary font-medium tracking-wide mb-3 uppercase text-sm">Portfolio 2026</p>
-                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
-                    <span class="block text-white">Damian Martinez</span>
-                </h1>
-                <h2 class="text-xl md:text-3xl text-gray-400 font-medium mb-8">
-                    <span class="text-gradient">Mechanical Engineering</span> | Robotics | Automation
-                </h2>
-                <p class="text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed mx-auto md:mx-0">
-                    Driven mechanical engineering student at UC Santa Barbara specializing in CAD design, automation, and thermal simulation. Passionate about building high-performance systems from the ground up.
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+
+      <!-- Subtle CAD / drafting line-art watermark -->
+      <svg class="hero-blueprint" viewBox="0 0 1440 760" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="240" cy="390" r="210" stroke="#94a3b8" stroke-width="1" stroke-dasharray="8 8"/>
+        <circle cx="240" cy="390" r="145" stroke="#38bdf8" stroke-width="1"/>
+        <circle cx="240" cy="390" r="42" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="10" y1="390" x2="470" y2="390" stroke="#94a3b8" stroke-width="0.8"/>
+        <line x1="240" y1="150" x2="240" y2="630" stroke="#94a3b8" stroke-width="0.8"/>
+        <path d="M980 120 H1340 V540 H980 Z" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="6 6"/>
+        <path d="M1040 500 L1140 240 L1260 320 L1320 190" stroke="#38bdf8" stroke-width="1"/>
+        <circle cx="1140" cy="240" r="18" stroke="#94a3b8" stroke-width="1"/>
+        <circle cx="1260" cy="320" r="14" stroke="#94a3b8" stroke-width="1"/>
+        <path d="M930 620 C1020 570, 1180 570, 1360 650" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="4 6"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Mechanical Engineering · UC Santa Barbara</p>
+          <h1 class="hero-title">DAMIAN<br>MARTINEZ<span class="accent-dot">.</span></h1>
+          <p class="hero-subtitle">Robotics · Automation · Thermal &amp; Aero</p>
+          <p class="hero-bio">
+            Driven mechanical engineering student at UC Santa Barbara specializing in CAD design, automation, and thermal simulation. Passionate about building high-performance systems from the ground up.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" id="heroProjectsBtn">View Projects &darr;</a>
+            <button type="button" class="btn btn-secondary" id="openResumeHeroBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              Resume (PDF)
+            </button>
+            <a href="#contact" class="btn btn-ghost" id="heroContactBtn">Contact &darr;</a>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">University</span>
+              <span class="hero-meta-value">UC Santa Barbara · B.S. ME</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Expected Graduation</span>
+              <span class="hero-meta-value">June 2027</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Location</span>
+              <span class="hero-meta-value">Santa Barbara, CA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Media Slot: Replace with your portrait or CAD render -->
+        <div class="hero-media-wrap">
+          <div class="media-slot media-slot--hero" aria-label="Placeholder for hero portrait or CAD render">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+
+            <!--
+              TO ADD YOUR PHOTO:
+              Save your image as assets/hero-portrait.jpg and replace this slot's inner HTML with:
+              <img src="assets/hero-portrait.jpg" alt="Damian Martinez" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            -->
+            <div class="media-slot-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <span class="media-slot-tag">Hero Visual Slot</span>
+            <p class="media-slot-desc">Insert your portrait photo, lab shot, or favorite CAD render here.</p>
+            <span class="media-slot-path">assets/hero-portrait.jpg · 4:5</span>
+          </div>
+          <div class="hero-caption">
+            <span>Damian Martinez · Mechanical Engineering</span>
+            <span>UCSB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects" aria-labelledby="projectsHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-title-group">
+            <h2 class="section-label" id="projectsHeading">Projects &amp; Leadership</h2>
+            <span class="section-underline" aria-hidden="true"></span>
+          </div>
+          <p class="section-hint">Select any project to inspect overview, contributions, CAD, and media.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 01: Featured — Gaucho Racing Formula SAE -->
+          <article class="project-card project-card--featured reveal" data-project-id="gaucho-racing">
+            <div class="project-media">
+              <img src="assets/gaucho-racing-cover.png" alt="UC Santa Barbara Gaucho Racing Formula SAE electric race car #104">
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-top">
+                  <span class="project-index">01</span>
+                  <span class="tag tag--cyan">SOLIDWORKS</span>
+                  <span class="tag tag--blue">ANSYS FEA</span>
+                  <span class="tag tag--amber">Composites</span>
+                  <span class="tag tag--teal">Python</span>
+                  <span class="status-badge status-badge--inline"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+                </div>
+                <h3 class="project-title">Gaucho Racing — Formula SAE</h3>
+                <p class="project-summary">
+                  Designing high-voltage battery coldplate and pack CAD assemblies, running transient thermal simulations in ANSYS, and leading aerodynamic nose cone development with a 5-member composite sub-team.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a href="mailto:jdm203@ucsb.edu" class="inline-flex justify-center items-center px-8 py-4 border border-transparent text-base font-semibold rounded-lg text-brand-dark bg-brand-primary hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300">
-                        <i class="fas fa-envelope mr-2"></i> jdm203@ucsb.edu
-                    </a>
-                    <a href="https://www.linkedin.com/in/damian-mrtnz" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-8 py-4 border border-brand-primary/30 text-base font-semibold rounded-lg text-white bg-transparent hover:bg-brand-primary/10 transition-all duration-300">
-                        <i class="fab fa-linkedin mr-2 text-xl text-brand-primary"></i> LinkedIn Profile
-                    </a>
-                </div>
+              </div>
+              <div class="project-footer">
+                <span class="project-role">Aerodynamics &amp; Cooling Lead · Sept 2024 – Present</span>
+                <span class="project-actions-inline">
+                  <button type="button" class="project-inspect" data-inspect-btn="gaucho-racing" aria-label="Inspect Gaucho Racing Formula SAE project">Inspect &nearr;</button>
+                </span>
+              </div>
             </div>
-            
-            <!-- Hero Graphic (Abstract representation of engineering/CAD) -->
-            <div class="md:w-2/5 mt-16 md:mt-0 fade-in flex justify-center">
-                <div class="relative w-72 h-72 md:w-96 md:h-96">
-                    <!-- Spinning metallic accents -->
-                    <div class="absolute inset-0 border-4 border-dashed border-brand-primary/20 rounded-full animate-[spin_20s_linear_infinite]"></div>
-                    <div class="absolute inset-4 border-2 border-brand-secondary/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
-                    <div class="absolute inset-8 glass-panel rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(56,189,248,0.1)]">
-                        <i class="fas fa-cogs text-7xl text-brand-primary/80"></i>
-                    </div>
-                </div>
+          </article>
+
+          <!-- 02: Teledyne Space Imaging Capstone -->
+          <article class="project-card reveal" data-project-id="teledyne-capstone">
+            <div class="project-media">
+              <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>In Progress</span>
+              <img src="assets/teledyne-robot-arm.png" alt="Tabletop robotic arm used for Teledyne Space Imaging senior capstone">
             </div>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-top">
+                  <span class="project-index">02</span>
+                  <span class="tag tag--cyan">Python</span>
+                  <span class="tag tag--blue">Machine Vision</span>
+                  <span class="tag tag--amber">Robotics</span>
+                </div>
+                <h3 class="project-title">Teledyne Space Imaging Capstone</h3>
+                <p class="project-summary">
+                  Building an automated robotic proof-of-concept for precision epoxy backfill dispensing with Python fiducial-tracking machine vision and custom fixturing.
+                </p>
+              </div>
+              <div class="project-footer">
+                <span class="project-role">Robotics &amp; Automation · Oct 2026 – Present</span>
+                <span class="project-actions-inline">
+                  <button type="button" class="project-inspect" data-inspect-btn="teledyne-capstone" aria-label="Inspect Teledyne Space Imaging Capstone project">Inspect &nearr;</button>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: Autonomous Shopping Cart (Blank visual slot as requested) -->
+          <article class="project-card reveal" data-project-id="autonomous-cart">
+            <div class="project-media">
+              <!--
+                TO ADD YOUR PROJECT PHOTO:
+                Save your image as assets/autonomous-cart.jpg and replace this slot with:
+                <img src="assets/autonomous-cart.jpg" alt="Autonomous Shopping Cart prototype">
+              -->
+              <div class="media-slot media-slot--card" style="height:100%;">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+                <div class="media-slot-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                </div>
+                <span class="media-slot-tag">Add Project Visual</span>
+                <span class="media-slot-path">assets/autonomous-cart.jpg · 16:10</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-top">
+                  <span class="project-index">03</span>
+                  <span class="tag tag--teal">Hardware</span>
+                  <span class="tag tag--amber">Rapid Prototyping</span>
+                  <span class="tag tag--blue">Raspberry Pi</span>
+                </div>
+                <h3 class="project-title">Autonomous Shopping Cart</h3>
+                <p class="project-summary">
+                  Modular SOLIDWORKS chassis (Factor of Safety: 2) built with laser-cutting and 3D printing, integrating Raspberry Pi 5, ESP32, and a 30 fps AI camera.
+                </p>
+              </div>
+              <div class="project-footer">
+                <span class="project-role">Hardware &amp; CAD · Mar – June 2026</span>
+                <span class="project-actions-inline">
+                  <a href="https://terrencelei.github.io/Autonomous-Shopping-Cart/#demo" target="_blank" rel="noopener noreferrer" class="project-demo-link">Demo &nearr;</a>
+                  <button type="button" class="project-inspect" data-inspect-btn="autonomous-cart" aria-label="Inspect Autonomous Shopping Cart project">Inspect &nearr;</button>
+                </span>
+              </div>
+            </div>
+          </article>
         </div>
-        
-        <!-- Scroll indicator -->
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <a href="#about" class="text-brand-metallic hover:text-brand-primary transition-colors">
-                <i class="fas fa-chevron-down text-2xl"></i>
-            </a>
-        </div>
-    </section>
-
-    <!-- Education & Experience Section -->
-    <section id="about" class="py-24 bg-[#0F172A]">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                
-                <!-- Education -->
-                <div class="fade-in">
-                    <div class="flex items-center mb-8">
-                        <i class="fas fa-graduation-cap text-3xl text-brand-primary mr-4"></i>
-                        <h2 class="text-3xl font-bold text-white">Education</h2>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-8 relative overflow-hidden border-t-4 border-t-brand-primary">
-                        <h3 class="text-2xl font-bold text-white mb-2">University of California, Santa Barbara</h3>
-                        <p class="text-xl text-brand-primary mb-4">Bachelor of Science, Mechanical Engineering</p>
-                        <div class="flex items-center text-gray-400 mb-4">
-                            <i class="far fa-calendar-alt mr-2"></i>
-                            <span>Expected Graduation: June 2027</span>
-                        </div>
-                        <div class="flex items-center text-gray-400">
-                            <i class="fas fa-map-marker-alt mr-2"></i>
-                            <span>Santa Barbara, CA</span>
-                        </div>
-                        
-                        <!-- Watermark Icon -->
-                        <i class="fas fa-university absolute -bottom-10 -right-10 text-9xl text-white opacity-5"></i>
-                    </div>
-                </div>
-
-                <!-- Work Experience -->
-                <div class="fade-in">
-                    <div class="flex items-center mb-8">
-                        <i class="fas fa-briefcase text-3xl text-brand-primary mr-4"></i>
-                        <h2 class="text-3xl font-bold text-white">Work Experience</h2>
-                    </div>
-                    
-                    <div class="glass-panel rounded-2xl p-8 relative overflow-hidden border-t-4 border-t-brand-secondary">
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
-                            <div>
-                                <h3 class="text-2xl font-bold text-white mb-1">A&M Biomedical Inc.</h3>
-                                <p class="text-lg text-brand-secondary font-medium">Manufacturing Assistant & Packaging Coordinator</p>
-                            </div>
-                            <div class="text-left sm:text-right mt-2 sm:mt-0 text-sm text-gray-400">
-                                <span class="block bg-brand-dark/50 px-3 py-1 rounded-full mb-1 inline-block"><i class="far fa-calendar-alt mr-2"></i>June 2025 – Aug 2025</span>
-                                <span class="block"><i class="fas fa-map-marker-alt mr-2"></i>Laguna Hills, CA</span>
-                            </div>
-                        </div>
-                        
-                        <ul class="space-y-4 text-gray-300 mt-6 marker:text-brand-secondary list-disc pl-5">
-                            <li class="leading-relaxed">Supported production of the mild® procedure device, a minimally invasive lumbar decompression system by Stryker, contributing to the delivery of FDA-regulated medical products.</li>
-                            <li class="leading-relaxed">Performed assembly of device components in a Class 5 cleanroom, ensuring strict compliance with quality control and contamination standards.</li>
-                            <li class="leading-relaxed">Executed packaging and shipment preparation of medical devices, maintaining accuracy in inventory tracking and regulatory documentation.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects & Leadership Section -->
-    <section id="projects" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in">
-                <h2 class="text-sm font-bold tracking-widest text-brand-primary uppercase mb-3">Portfolio</h2>
-                <h3 class="text-4xl md:text-5xl font-extrabold text-white">Projects & Leadership</h3>
-                <div class="w-24 h-1 bg-gradient-to-r from-brand-primary to-brand-secondary mx-auto mt-6 rounded-full"></div>
-            </div>
-
-            <!-- CSS Grid for Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Project Card 1 -->
-                <div class="project-card glass-panel rounded-2xl overflow-hidden flex flex-col h-full fade-in">
-                    <div class="project-img-wrapper h-56 relative border-b border-gray-700/50 bg-gray-800">
-                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=800" alt="Robotics System" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal">
-                        <div class="absolute top-4 right-4 bg-brand-dark/80 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-brand-primary rounded-full border border-brand-primary/30">
-                            Oct 2026 – Present
-                        </div>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <p class="text-brand-secondary text-sm font-bold uppercase tracking-wider mb-1">Teledyne Space Imaging Capstone</p>
-                        <h4 class="text-2xl font-bold text-white mb-4">Robotics & Automation Engineer</h4>
-                        <ul class="text-gray-400 text-sm space-y-3 mb-6 flex-1 list-none">
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Designing an automated robotic proof-of-concept system for precision epoxy backfill dispensing.</li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Evaluating epoxy dynamics (squeeze flow, bond-line thickness) for high precision constraints.</li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Developing Python-based machine vision software to locate assembly fiducials.</li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Engineering custom tooling and fixturing for precision robotic arms integration.</li>
-                        </ul>
-                        <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Python</span>
-                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Machine Vision</span>
-                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Robotics</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project Card 2 -->
-                <div class="project-card glass-panel rounded-2xl overflow-hidden flex flex-col h-full fade-in" style="transition-delay: 100ms;">
-                    <div class="project-img-wrapper h-56 relative border-b border-gray-700/50 bg-gray-800">
-                        <img src="https://images.unsplash.com/photo-1532983330958-4b24e96db831?auto=format&fit=crop&q=80&w=800" alt="Formula SAE Car Component" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal">
-                        <div class="absolute top-4 right-4 bg-brand-dark/80 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-brand-primary rounded-full border border-brand-primary/30">
-                            Sept 2024 – Present
-                        </div>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <p class="text-brand-secondary text-sm font-bold uppercase tracking-wider mb-1">Gaucho Racing - Formula SAE</p>
-                        <h4 class="text-2xl font-bold text-white mb-4">Aerodynamics & Cooling Lead</h4>
-                        <ul class="text-gray-400 text-sm space-y-3 mb-6 flex-1 list-none">
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Designing SOLIDWORKS CAD models for high-voltage battery pack and coldplate constraints.</li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Conducting transient thermal simulations in ANSYS for cooling architectures.</li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Authored Python scripts to parse temperature data and isolate sensor outliers.</li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Leading aerodynamic nose cone geometry design and supervising a 5-member composite sub-team.</li>
-                        </ul>
-                        <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">SOLIDWORKS</span>
-                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">ANSYS FEA</span>
-                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Composites</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project Card 3 -->
-                <div class="project-card glass-panel rounded-2xl overflow-hidden flex flex-col h-full fade-in" style="transition-delay: 200ms;">
-                    <div class="project-img-wrapper h-56 relative border-b border-gray-700/50 bg-gray-800">
-                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800" alt="Hardware Electronics" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal">
-                        <div class="absolute top-4 right-4 bg-brand-dark/80 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-brand-primary rounded-full border border-brand-primary/30">
-                            Mar 2026 – June 2026
-                        </div>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <p class="text-brand-secondary text-sm font-bold uppercase tracking-wider mb-1">Autonomous Shopping Cart</p>
-                        <h4 class="text-2xl font-bold text-white mb-4">Hardware & CAD Engineer</h4>
-                        <ul class="text-gray-400 text-sm space-y-3 mb-6 flex-1 list-none">
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Designed modular chassis and camera mounts in SOLIDWORKS (Factor of Safety: 2).</li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Manufactured prototype via laser-cutting, 3D printing, and integrated Raspberry Pi 5 & ESP32.</li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Engineered electrical wiring harness to power a 30 fps AI camera.</li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-brand-primary/70 mt-1 mr-3 text-xs"></i>Enabled real-time neural network color fingerprinting for hands-free navigation.</li>
-                        </ul>
-                        <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Hardware</span>
-                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Rapid Prototyping</span>
-                            <span class="text-xs bg-brand-dark px-2 py-1 rounded text-gray-300 border border-gray-700">Raspberry Pi</span>
-                            <br>
-<a href="https://terrencelei.github.io/Autonomous-Shopping-Cart/#demo" target="_blank" style="color: #00FFFF; text-decoration: none; font-weight: bold;">View Project Demo ↗</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
+      </div>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-24 bg-[#0F172A] border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Technical Proficiencies</h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">A comprehensive toolkit spanning software simulation, physical fabrication, and programming logic.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                <!-- Category 1 -->
-                <div class="glass-panel p-8 rounded-2xl border border-gray-700/50 fade-in text-center hover:border-brand-primary/50 transition-colors">
-                    <i class="fas fa-laptop-code text-4xl text-brand-primary mb-6"></i>
-                    <h3 class="text-xl font-bold text-white mb-6">Software & Simulation</h3>
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">SOLIDWORKS (CAD/FEA)</span>
-                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Autodesk Fusion</span>
-                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">ANSYS</span>
-                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">MATLAB</span>
-                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">LaTeX</span>
-                        <span class="px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full border border-blue-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Machine Vision</span>
-                    </div>
-                </div>
-
-                <!-- Category 2 -->
-                <div class="glass-panel p-8 rounded-2xl border border-gray-700/50 fade-in text-center hover:border-brand-primary/50 transition-colors" style="transition-delay: 100ms;">
-                    <i class="fas fa-tools text-4xl text-brand-primary mb-6"></i>
-                    <h3 class="text-xl font-bold text-white mb-6">Machining & Fabrication</h3>
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Manual Lathe</span>
-                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Milling</span>
-                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">GD&T</span>
-                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Composite Layup</span>
-                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Cleanroom Assembly</span>
-                        <span class="px-4 py-2 bg-indigo-900/30 text-indigo-300 rounded-full border border-indigo-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Rapid Prototyping</span>
-                    </div>
-                </div>
-
-                <!-- Category 3 -->
-                <div class="glass-panel p-8 rounded-2xl border border-gray-700/50 fade-in text-center hover:border-brand-primary/50 transition-colors" style="transition-delay: 200ms;">
-                    <i class="fas fa-terminal text-4xl text-brand-primary mb-6"></i>
-                    <h3 class="text-xl font-bold text-white mb-6">Programming Languages</h3>
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <span class="px-6 py-2 bg-cyan-900/30 text-cyan-300 rounded-full border border-cyan-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Python</span>
-                        <span class="px-6 py-2 bg-cyan-900/30 text-cyan-300 rounded-full border border-cyan-800/50 text-sm font-medium shadow-sm backdrop-blur-sm">Matlab</span>
-                    </div>
-                </div>
-
-            </div>
+    <section class="section section--alt" id="skills" aria-labelledby="skillsHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-title-group">
+            <h2 class="section-label" id="skillsHeading">Technical Skills</h2>
+            <span class="section-underline" aria-hidden="true"></span>
+          </div>
+          <p class="section-hint">Spanning CAD/FEA simulation, shop fabrication, cleanroom assembly, and programming.</p>
         </div>
+
+        <div class="skills-panel reveal">
+          <div class="skill-row">
+            <div class="skill-category skill-category--cyan">
+              <span class="skill-bar" aria-hidden="true"></span>
+              Software &amp; Sim
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip skill-chip--cyan">SOLIDWORKS (CAD/FEA)</span>
+              <span class="skill-chip skill-chip--cyan">Autodesk Fusion</span>
+              <span class="skill-chip skill-chip--cyan">ANSYS</span>
+              <span class="skill-chip skill-chip--cyan">Machine Vision</span>
+              <span class="skill-chip skill-chip--cyan">LaTeX</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-category skill-category--amber">
+              <span class="skill-bar" aria-hidden="true"></span>
+              Machining &amp; Fab
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip skill-chip--amber">Manual Lathe</span>
+              <span class="skill-chip skill-chip--amber">Milling</span>
+              <span class="skill-chip skill-chip--amber">GD&amp;T</span>
+              <span class="skill-chip skill-chip--amber">Composite Layup</span>
+              <span class="skill-chip skill-chip--amber">Cleanroom Assembly</span>
+              <span class="skill-chip skill-chip--amber">Rapid Prototyping</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-category skill-category--teal">
+              <span class="skill-bar" aria-hidden="true"></span>
+              Programming
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip skill-chip--teal">Python</span>
+              <span class="skill-chip skill-chip--teal">MATLAB</span>
+              <span class="skill-chip skill-chip--teal">Raspberry Pi 5</span>
+              <span class="skill-chip skill-chip--teal">ESP32</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-[#0B1120] border-t border-gray-800 py-12">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
-            <div class="mb-4 md:mb-0 text-center md:text-left">
-                <a href="#" class="text-2xl font-bold tracking-tighter text-white">DM<span class="text-brand-primary">.</span></a>
-                <p class="text-gray-500 text-sm mt-2">© 2026 Damian Martinez. All rights reserved.</p>
-            </div>
-            <div class="flex space-x-6">
-                <a href="mailto:jdm203@ucsb.edu" class="text-gray-400 hover:text-brand-primary transition-colors text-xl">
-                    <span class="sr-only">Email</span>
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/damian-mrtnz" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-brand-primary transition-colors text-xl">
-                    <span class="sr-only">LinkedIn</span>
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="tel:949-247-6903" class="text-gray-400 hover:text-brand-primary transition-colors text-xl">
-                    <span class="sr-only">Phone</span>
-                    <i class="fas fa-phone"></i>
-                </a>
-            </div>
+    <!-- Experience & Education Section -->
+    <section class="section" id="experience" aria-labelledby="experienceHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-title-group">
+            <h2 class="section-label" id="experienceHeading">Experience &amp; Education</h2>
+            <span class="section-underline" aria-hidden="true"></span>
+          </div>
+          <p class="section-hint">Industry manufacturing, engineering team leadership, and academic background.</p>
         </div>
-    </footer>
 
-    <!-- Interactive Scripts -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Intersection Observer for Scroll Fade-In Animations
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
+        <div class="exp-columns">
+          <!-- Work Experience -->
+          <div class="exp-col reveal">
+            <span class="col-pill col-pill--cyan">Work Experience</span>
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target); // Optional: Stop observing once faded in
-                    }
-                });
-            }, observerOptions);
+            <article class="exp-card exp-card--cyan">
+              <div class="exp-card-head">
+                <div class="exp-identity">
+                  <!--
+                    OPTIONAL LOGO: Drop assets/am-biomedical-logo.png and replace the span below with:
+                    <img src="assets/am-biomedical-logo.png" alt="A&M Biomedical logo">
+                  -->
+                  <div class="org-logo" aria-hidden="true">
+                    <span class="org-monogram">A&amp;M</span>
+                  </div>
+                  <div>
+                    <h3 class="exp-org">A&amp;M Biomedical Inc.</h3>
+                    <p class="exp-role exp-role--cyan">Manufacturing Assistant &amp; Packaging Coordinator</p>
+                  </div>
+                </div>
+                <div class="exp-meta">
+                  <span>June 2025 – Aug 2025</span>
+                  <span class="loc">Laguna Hills, CA</span>
+                </div>
+              </div>
 
-            const fadeElements = document.querySelectorAll('.fade-in');
-            fadeElements.forEach(el => observer.observe(el));
+              <ul class="exp-bullets">
+                <li>Supported production of the mild&reg; procedure device, a minimally invasive lumbar decompression system by Stryker, contributing to the delivery of FDA-regulated medical products.</li>
+                <li>Performed assembly of device components in a Class 5 cleanroom, ensuring strict compliance with quality control and contamination standards.</li>
+                <li>Executed packaging and shipment preparation of medical devices, maintaining accuracy in inventory tracking and regulatory documentation.</li>
+              </ul>
+            </article>
 
-            // Navbar visual state on scroll
-            const navbar = document.getElementById('navbar');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('shadow-lg', 'border-b', 'border-gray-800');
-                    navbar.style.background = 'rgba(11, 17, 32, 0.9)';
-                } else {
-                    navbar.classList.remove('shadow-lg', 'border-b', 'border-gray-800');
-                    navbar.style.background = 'transparent';
-                }
-            });
+            <span class="col-pill col-pill--teal" style="margin-top:8px;">Education</span>
+
+            <article class="edu-card">
+              <div class="edu-identity">
+                <div class="org-logo org-logo--ucsb">
+                  <img src="assets/ucsb-logo.jpg" alt="UC Santa Barbara logo">
+                </div>
+                <div>
+                  <h3 class="edu-school">University of California, Santa Barbara</h3>
+                  <p class="edu-degree">Bachelor of Science, Mechanical Engineering</p>
+                </div>
+              </div>
+              <div class="edu-meta">
+                <span><strong>Expected Graduation:</strong> June 2027</span>
+                <span>Santa Barbara, CA</span>
+                <!-- Optional: Add GPA or Relevant Coursework line here anytime -->
+              </div>
+            </article>
+          </div>
+
+          <!-- Leadership Experience -->
+          <div class="exp-col reveal">
+            <span class="col-pill col-pill--amber">Leadership &amp; Capstone</span>
+
+            <article class="exp-card exp-card--amber">
+              <div class="exp-card-head">
+                <div class="exp-identity">
+                  <div class="org-logo org-logo--round">
+                    <img src="assets/gaucho-racing-logo.jpg" alt="Gaucho Racing logo">
+                  </div>
+                  <div>
+                    <h3 class="exp-org">Gaucho Racing — Formula SAE</h3>
+                    <p class="exp-role exp-role--amber">Aerodynamics &amp; Cooling Lead</p>
+                  </div>
+                </div>
+                <div class="exp-meta">
+                  <span>Sept 2024 – Present</span>
+                  <span class="loc">Santa Barbara, CA</span>
+                </div>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>Designing SOLIDWORKS CAD models for high-voltage battery pack and coldplate constraints, and running transient thermal simulations in ANSYS.</li>
+                <li>Leading aerodynamic nose cone geometry design and supervising a 5-member composite sub-team; authored Python scripts to parse temperature data and isolate sensor outliers.</li>
+              </ul>
+            </article>
+
+            <article class="exp-card exp-card--amber">
+              <div class="exp-card-head">
+                <div class="exp-identity">
+                  <div class="org-logo org-logo--wide">
+                    <img src="assets/teledyne-logo.png" alt="Teledyne Space Imaging logo">
+                  </div>
+                  <div>
+                    <h3 class="exp-org">Teledyne Space Imaging Capstone</h3>
+                    <p class="exp-role exp-role--amber">Robotics &amp; Automation Engineer</p>
+                  </div>
+                </div>
+                <div class="exp-meta">
+                  <span>Oct 2026 – Present</span>
+                  <span class="loc">Santa Barbara, CA</span>
+                </div>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>Designing an automated robotic proof-of-concept system for precision epoxy backfill dispensing and evaluating epoxy dynamics (squeeze flow, bond-line thickness).</li>
+                <li>Developing Python-based machine vision software to locate assembly fiducials and engineering custom tooling and fixturing.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section--alt" id="contact" aria-labelledby="contactHeading">
+      <div class="container contact-grid reveal">
+        <div>
+          <div class="section-title-group">
+            <h2 class="section-label" id="contactHeading">Contact</h2>
+            <span class="section-underline" aria-hidden="true"></span>
+          </div>
+          <p class="contact-intro">
+            Open to opportunities across mechanical design, robotics, automation, and thermal engineering. Feel free to reach out directly.
+          </p>
+        </div>
+
+        <div class="contact-table">
+          <a href="mailto:jdm203@ucsb.edu" class="contact-row" id="contactEmailLink">
+            <span class="contact-key">Email</span>
+            <span class="contact-val">jdm203@ucsb.edu <span class="contact-arrow" aria-hidden="true">&nearr;</span></span>
+          </a>
+          <a href="https://www.linkedin.com/in/damian-mrtnz" target="_blank" rel="noopener noreferrer" class="contact-row" id="contactLinkedInLink">
+            <span class="contact-key">LinkedIn</span>
+            <span class="contact-val">linkedin.com/in/damian-mrtnz <span class="contact-arrow" aria-hidden="true">&nearr;</span></span>
+          </a>
+          <a href="tel:949-247-6903" class="contact-row" id="contactPhoneLink">
+            <span class="contact-key">Phone</span>
+            <span class="contact-val">(949) 247-6903 <span class="contact-arrow" aria-hidden="true">&nearr;</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Damian Martinez</span>
+      <span>B.S. Mechanical Engineering · UC Santa Barbara</span>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <button type="button" class="modal-back" id="modalBackBtn">&larr; Back to Portfolio</button>
+        <div class="modal-nav-controls">
+          <span class="modal-counter" id="modalCounter">01 / 03</span>
+          <button type="button" class="modal-ctrl-btn" id="modalPrevBtn" aria-label="Previous project">&larr; Prev</button>
+          <button type="button" class="modal-ctrl-btn" id="modalNextBtn" aria-label="Next project">Next &rarr;</button>
+          <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close project modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-scroll" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Resume PDF Preview Modal -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog--resume">
+      <div class="modal-topbar">
+        <span class="brand" id="resumeModalTitle" style="font-size:0.78rem;letter-spacing:0.1em;">RESUME <span class="brand-dot">/</span> PDF</span>
+        <div class="modal-nav-controls">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="modal-ctrl-btn" id="resumeOpenNewTabBtn" style="display:none;">Open &nearr;</a>
+          <a href="resume.pdf" download="Damian_Martinez_Resume.pdf" class="modal-ctrl-btn" id="resumeDownloadBtn" style="display:none;color:var(--cyan);border-color:var(--cyan-border);">Download &darr;</a>
+          <button type="button" class="modal-close-btn" id="resumeCloseBtn" aria-label="Close resume modal">&times;</button>
+        </div>
+      </div>
+      <div class="resume-body" id="resumeBody">
+        <div class="resume-missing" id="resumeLoading">
+          <span class="media-slot-tag">Checking for resume.pdf...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size image preview">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close image preview">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------
+         Project Data (100% grounded in Damian's original index.html)
+         ---------------------------------------------------------------- */
+      const PROJECTS = [
+        {
+          id: 'gaucho-racing',
+          index: '01',
+          title: 'Gaucho Racing — Formula SAE',
+          subtitle: 'Aerodynamics & Cooling Lead · UC Santa Barbara Formula SAE',
+          date: 'Sept 2024 – Present',
+          inProgress: true,
+          cover: 'assets/gaucho-racing-cover.png',
+          coverAlt: 'UCSB Gaucho Racing Formula SAE race car #104',
+          tags: [
+            { label: 'SOLIDWORKS', cls: 'tag--cyan' },
+            { label: 'ANSYS FEA', cls: 'tag--blue' },
+            { label: 'Composites', cls: 'tag--amber' },
+            { label: 'Python', cls: 'tag--teal' }
+          ],
+          overview: 'Leading aerodynamics nose cone development and battery cooling architecture for UC Santa Barbara’s Formula SAE electric race car, bridging CAD packaging, transient thermal simulation, and composite sub-team execution.',
+          bullets: [
+            'Designing SOLIDWORKS CAD models for high-voltage battery pack and coldplate constraints.',
+            'Conducting transient thermal simulations in ANSYS for cooling architectures.',
+            'Authored Python scripts to parse temperature data and isolate sensor outliers.',
+            'Leading aerodynamic nose cone geometry design and supervising a 5-member composite sub-team.'
+          ],
+          glance: [
+            { label: 'Role', value: 'Aero & Cooling Lead' },
+            { label: 'Timeline', value: 'Sept 2024 – Present' },
+            { label: 'Team Size', value: '5-Member Sub-Team' },
+            { label: 'Tools', value: 'SOLIDWORKS, ANSYS, Python' }
+          ],
+          gallery: [
+            {
+              type: 'image',
+              src: 'assets/gaucho-racing-cover.png',
+              caption: 'Gaucho Racing #104 · Team Car (Shared Photo)',
+              contain: true
+            },
+            {
+              type: 'image',
+              src: 'assets/gaucho-racing-aero-cad.png',
+              caption: 'GR26 Full Aero Package CAD (Shared Team Render)',
+              contain: true
+            },
+            {
+              type: 'placeholder',
+              title: 'Battery Coldplate CAD',
+              path: 'assets/coldplate-cad.png · 16:10'
+            },
+            {
+              type: 'placeholder',
+              title: 'ANSYS Thermal Simulation',
+              path: 'assets/ansys-thermal.png · 16:10'
+            }
+          ]
+        },
+        {
+          id: 'teledyne-capstone',
+          index: '02',
+          title: 'Teledyne Space Imaging Capstone',
+          subtitle: 'Robotics & Automation Engineer · Senior Capstone Project',
+          date: 'Oct 2026 – Present',
+          inProgress: true,
+          cover: 'assets/teledyne-robot-arm.png',
+          coverAlt: 'Robotic arm for Teledyne Space Imaging capstone',
+          tags: [
+            { label: 'Python', cls: 'tag--cyan' },
+            { label: 'Machine Vision', cls: 'tag--blue' },
+            { label: 'Robotics', cls: 'tag--amber' },
+            { label: 'Fixturing', cls: 'tag--teal' }
+          ],
+          overview: 'Developing an automated robotic proof-of-concept system for precision epoxy backfill dispensing in partnership with Teledyne Space Imaging, combining machine vision alignment with custom mechanical tooling.',
+          bullets: [
+            'Designing an automated robotic proof-of-concept system for precision epoxy backfill dispensing.',
+            'Evaluating epoxy dynamics (squeeze flow, bond-line thickness) for high precision constraints.',
+            'Developing Python-based machine vision software to locate assembly fiducials.',
+            'Engineering custom tooling and fixturing for precision robotic arms integration.'
+          ],
+          glance: [
+            { label: 'Role', value: 'Robotics & Automation' },
+            { label: 'Timeline', value: 'Oct 2026 – Present' },
+            { label: 'Sponsor', value: 'Teledyne Space Imaging' },
+            { label: 'Tools', value: 'Python, Vision, CAD' }
+          ],
+          gallery: [
+            {
+              type: 'image',
+              src: 'assets/teledyne-robot-arm.png',
+              caption: 'Desktop Robotic Arm Platform (Shared Team Photo)',
+              contain: false
+            },
+            {
+              type: 'image',
+              src: 'assets/teledyne-xy-stage-cad.png',
+              caption: 'XY Stage Fixture Assembly CAD (Shared Team Render)',
+              contain: true
+            },
+            {
+              type: 'image',
+              src: 'assets/teledyne-vision-diagram.png',
+              caption: 'Two-Step Vision Alignment Workflow (Shared Diagram)',
+              contain: true
+            },
+            {
+              type: 'placeholder',
+              title: 'Epoxy Dispensing Fixture / Test',
+              path: 'assets/teledyne-fixture.jpg · 16:10'
+            }
+          ]
+        },
+        {
+          id: 'autonomous-cart',
+          index: '03',
+          title: 'Autonomous Shopping Cart',
+          subtitle: 'Hardware & CAD Engineer · Prototype System',
+          date: 'Mar 2026 – June 2026',
+          inProgress: false,
+          cover: null,
+          demoUrl: 'https://terrencelei.github.io/Autonomous-Shopping-Cart/#demo',
+          tags: [
+            { label: 'Hardware', cls: 'tag--teal' },
+            { label: 'Rapid Prototyping', cls: 'tag--amber' },
+            { label: 'Raspberry Pi 5', cls: 'tag--blue' },
+            { label: 'ESP32', cls: 'tag--cyan' }
+          ],
+          overview: 'Designed and fabricated a modular autonomous cart prototype integrating embedded compute, custom wiring harnesses, and real-time vision for hands-free navigation.',
+          bullets: [
+            'Designed modular chassis and camera mounts in SOLIDWORKS (Factor of Safety: 2).',
+            'Manufactured prototype via laser-cutting, 3D printing, and integrated Raspberry Pi 5 & ESP32.',
+            'Engineered electrical wiring harness to power a 30 fps AI camera.',
+            'Enabled real-time neural network color fingerprinting for hands-free navigation.'
+          ],
+          glance: [
+            { label: 'Role', value: 'Hardware & CAD Engineer' },
+            { label: 'Timeline', value: 'Mar 2026 – June 2026' },
+            { label: 'Safety Factor', value: 'FOS 2 (SOLIDWORKS)' },
+            { label: 'Compute', value: 'Raspberry Pi 5 & ESP32' }
+          ],
+          gallery: [
+            {
+              type: 'placeholder',
+              title: 'Cart Prototype Photo',
+              path: 'assets/autonomous-cart.jpg · 16:10'
+            },
+            {
+              type: 'placeholder',
+              title: 'Modular Chassis SOLIDWORKS CAD',
+              path: 'assets/autonomous-cart-cad.png · 16:10'
+            }
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------
+         Scroll Progress, Header Elevation & Active Nav Tracking
+         ---------------------------------------------------------------- */
+      const header = document.getElementById('siteHeader');
+      const progressBar = document.getElementById('scrollProgress');
+      const navLinks = Array.from(document.querySelectorAll('.nav-links .nav-link[data-nav]'));
+      const sections = navLinks.map(link => document.getElementById(link.dataset.nav)).filter(Boolean);
+
+      function updateScrollUI() {
+        const y = window.scrollY;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressBar.style.width = `${Math.min(100, (y / max) * 100)}%`;
+        header.classList.toggle('scrolled', y > 24);
+
+        let currentId = '';
+        for (const sec of sections) {
+          if (y + 180 >= sec.offsetTop) currentId = sec.id;
+        }
+        if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) {
+          currentId = sections[sections.length - 1]?.id || currentId;
+        }
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.nav === currentId);
         });
-    </script>
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* ----------------------------------------------------------------
+         Scroll Reveal Animations
+         ---------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+      /* ----------------------------------------------------------------
+         Mobile Navigation Drawer
+         ---------------------------------------------------------------- */
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      function setMobileMenu(open) {
+        mobileDrawer.classList.toggle('open', open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+      mobileBtn.addEventListener('click', () => {
+        setMobileMenu(!mobileDrawer.classList.contains('open'));
+      });
+      mobileDrawer.querySelectorAll('[data-mobile-link]').forEach(a => {
+        a.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      /* ----------------------------------------------------------------
+         Project Detail Modal & Lightbox
+         ---------------------------------------------------------------- */
+      const projectModal = document.getElementById('projectModal');
+      const modalContent = document.getElementById('modalContent');
+      const modalCounter = document.getElementById('modalCounter');
+      const modalPrevBtn = document.getElementById('modalPrevBtn');
+      const modalNextBtn = document.getElementById('modalNextBtn');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalBackBtn = document.getElementById('modalBackBtn');
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+      let activeProjectIndex = -1;
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function renderProjectModal(idx) {
+        activeProjectIndex = (idx + PROJECTS.length) % PROJECTS.length;
+        const p = PROJECTS[activeProjectIndex];
+        modalCounter.textContent = `${String(activeProjectIndex + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
+
+        const tagsHtml = p.tags.map(t => `<span class="tag ${t.cls}">${escapeHtml(t.label)}</span>`).join('');
+        const bulletsHtml = p.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('');
+        const glanceHtml = p.glance.map(g => `
+          <div class="glance-item">
+            <div class="glance-label">${escapeHtml(g.label)}</div>
+            <div class="glance-value">${escapeHtml(g.value)}</div>
+          </div>
+        `).join('');
+
+        const galleryHtml = p.gallery.map(item => {
+          if (item.type === 'placeholder') {
+            return `
+              <div class="media-slot media-slot--gallery">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+                <span class="media-slot-tag">${escapeHtml(item.title)}</span>
+                <span class="media-slot-path" style="margin-top:6px;">${escapeHtml(item.path)}</span>
+              </div>
+            `;
+          }
+          return `
+            <div class="gallery-item">
+              <div class="gallery-thumb ${item.contain ? 'gallery-thumb--contain' : ''}" role="button" tabindex="0" data-lightbox-src="${escapeHtml(item.src)}" data-lightbox-caption="${escapeHtml(item.caption)}" aria-label="View full size: ${escapeHtml(item.caption)}">
+                <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}">
+              </div>
+              <div class="gallery-caption">
+                <span>${escapeHtml(item.caption)}</span>
+                <span>&nearr;</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const demoActionHtml = p.demoUrl
+          ? `<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:14px;padding:9px 15px;font-size:0.72rem;">View Live Demo &nearr;</a>`
+          : '';
+
+        modalContent.innerHTML = `
+          <div class="modal-hero">
+            ${p.cover ? `<img src="${escapeHtml(p.cover)}" alt="${escapeHtml(p.coverAlt || p.title)}">` : ''}
+            <div class="modal-hero-content">
+              <div class="project-meta-top" style="margin-bottom:0;">
+                <span class="project-index">${escapeHtml(p.index)}</span>
+                ${tagsHtml}
+                ${p.inProgress ? `<span class="status-badge" style="position:static;"><span class="status-dot" aria-hidden="true"></span>In Progress</span>` : ''}
+              </div>
+              <h2 class="modal-hero-title" id="modalProjectTitle">${escapeHtml(p.title)}</h2>
+              <p class="modal-hero-sub">${escapeHtml(p.subtitle)}</p>
+              <p class="modal-hero-date">${escapeHtml(p.date)}</p>
+              ${demoActionHtml}
+            </div>
+          </div>
+
+          <div class="modal-card">
+            <h3 class="modal-card-title">Overview &amp; Contributions</h3>
+            <p class="modal-overview-text">${escapeHtml(p.overview)}</p>
+            <ul class="modal-bullets">${bulletsHtml}</ul>
+          </div>
+
+          <div class="modal-card">
+            <h3 class="modal-card-title">At a Glance</h3>
+            <div class="glance-grid">${glanceHtml}</div>
+          </div>
+
+          <div class="modal-card">
+            <h3 class="modal-card-title">
+              Documentation &amp; Media
+              <small>Click any image to inspect full size</small>
+            </h3>
+            <div class="gallery-grid">${galleryHtml}</div>
+          </div>
+        `;
+
+        modalContent.scrollTop = 0;
+
+        modalContent.querySelectorAll('[data-lightbox-src]').forEach(el => {
+          const openLb = () => {
+            lightboxImg.src = el.dataset.lightboxSrc;
+            lightboxImg.alt = el.dataset.lightboxCaption;
+            lightboxCaption.textContent = el.dataset.lightboxCaption;
+            lightbox.classList.add('open');
+          };
+          el.addEventListener('click', openLb);
+          el.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLb();
+            }
+          });
+        });
+      }
+
+      function openProjectModal(projectId) {
+        const idx = PROJECTS.findIndex(p => p.id === projectId);
+        if (idx === -1) return;
+        renderProjectModal(idx);
+        projectModal.classList.add('open');
+        projectModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        modalCloseBtn.focus();
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.remove('open');
+        projectModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      document.querySelectorAll('[data-project-id]').forEach(card => {
+        card.addEventListener('click', e => {
+          if (e.target.closest('a')) return;
+          openProjectModal(card.dataset.projectId);
+        });
+      });
+
+      document.querySelectorAll('[data-inspect-btn]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          openProjectModal(btn.dataset.inspectBtn);
+        });
+      });
+
+      modalPrevBtn.addEventListener('click', () => renderProjectModal(activeProjectIndex - 1));
+      modalNextBtn.addEventListener('click', () => renderProjectModal(activeProjectIndex + 1));
+      modalCloseBtn.addEventListener('click', closeProjectModal);
+      modalBackBtn.addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', e => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+      lightboxCloseBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      /* ----------------------------------------------------------------
+         Resume PDF Preview Modal (auto-detects resume.pdf in repo root)
+         ---------------------------------------------------------------- */
+      const resumeModal = document.getElementById('resumeModal');
+      const resumeBody = document.getElementById('resumeBody');
+      const resumeOpenNewTabBtn = document.getElementById('resumeOpenNewTabBtn');
+      const resumeDownloadBtn = document.getElementById('resumeDownloadBtn');
+      const resumeCloseBtn = document.getElementById('resumeCloseBtn');
+      let resumeChecked = false;
+
+      async function checkAndRenderResume() {
+        if (resumeChecked) return;
+        resumeChecked = true;
+        try {
+          const res = await fetch('resume.pdf', { method: 'HEAD' });
+          if (res.ok && (res.headers.get('content-type') || '').toLowerCase().includes('pdf')) {
+            resumeOpenNewTabBtn.style.display = 'inline-flex';
+            resumeDownloadBtn.style.display = 'inline-flex';
+            resumeBody.innerHTML = `<iframe class="resume-frame" src="resume.pdf#view=FitH" title="Damian Martinez Resume PDF"></iframe>`;
+            return;
+          }
+        } catch (_) {
+          // Graceful fallback when running locally via file:// or missing resume.pdf
+        }
+        resumeBody.innerHTML = `
+          <div class="resume-missing">
+            <div class="media-slot-icon" aria-hidden="true" style="margin-bottom:4px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+            </div>
+            <h3 style="font-family:var(--font-display);color:var(--text);font-size:1.2rem;">Resume PDF Not Uploaded Yet</h3>
+            <p>
+              Drop your PDF into the repository root as <code>resume.pdf</code> and this viewer will automatically display the preview and enable downloads.
+            </p>
+            <div class="resume-actions-row">
+              <a href="mailto:jdm203@ucsb.edu?subject=Resume%20Request" class="btn btn-primary" style="padding:10px 16px;font-size:0.74rem;">Request via Email &nearr;</a>
+              <a href="https://www.linkedin.com/in/damian-mrtnz" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:10px 16px;font-size:0.74rem;">LinkedIn Profile &nearr;</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function openResumeModal() {
+        setMobileMenu(false);
+        resumeModal.classList.add('open');
+        resumeModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        resumeCloseBtn.focus();
+        checkAndRenderResume();
+      }
+
+      function closeResumeModal() {
+        resumeModal.classList.remove('open');
+        resumeModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+
+      ['openResumeNavBtn', 'openResumeHeroBtn', 'openResumeMobileBtn'].forEach(id => {
+        document.getElementById(id).addEventListener('click', openResumeModal);
+      });
+      resumeCloseBtn.addEventListener('click', closeResumeModal);
+      resumeModal.addEventListener('click', e => {
+        if (e.target === resumeModal) closeResumeModal();
+      });
+
+      /* Global keyboard controls */
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (lightbox.classList.contains('open')) return closeLightbox();
+          if (resumeModal.classList.contains('open')) return closeResumeModal();
+          if (projectModal.classList.contains('open')) return closeProjectModal();
+          if (mobileDrawer.classList.contains('open')) return setMobileMenu(false);
+        }
+        if (projectModal.classList.contains('open') && !lightbox.classList.contains('open')) {
+          if (e.key === 'ArrowLeft') renderProjectModal(activeProjectIndex - 1);
+          if (e.key === 'ArrowRight') renderProjectModal(activeProjectIndex + 1);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
