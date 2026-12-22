@@ -26,6 +26,7 @@
   <link rel="preload" as="image" href="assets/gr26-nose-cone-layup.png">
   <link rel="preload" as="image" href="assets/teledyne-xy-stage-cad.png">
   <link rel="preload" as="image" href="assets/teledyne-vision-diagram.png">
+  <link rel="preload" as="image" href="assets/teledyne-vacuum-thumb.jpg">
 
   <style>
     /* ------------------------------------------------------------------
@@ -1668,6 +1669,81 @@
       transform: scale(1.04);
     }
 
+    .gallery-video-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #080b10;
+      overflow: hidden;
+    }
+
+    .gallery-video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #080b10;
+    }
+
+    .gallery-video-link {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #080b10;
+    }
+
+    .gallery-video-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+
+    .gallery-video-link:hover img {
+      transform: scale(1.04);
+      opacity: 0.9;
+    }
+
+    .gallery-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(10, 13, 18, 0.8);
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      color: #f8fafc;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(6px);
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .gallery-video-link:hover .gallery-play-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(56, 189, 248, 0.92);
+      border-color: var(--cyan);
+      color: #06131f;
+    }
+
+    .gallery-video-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f1f5f9;
+      background: rgba(10, 13, 18, 0.82);
+      border: 1px solid rgba(226, 232, 240, 0.22);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
     .gallery-caption {
       padding: 10px 12px;
       font-family: var(--font-mono);
@@ -2459,25 +2535,36 @@
             {
               type: 'image',
               src: 'assets/teledyne-robot-arm.png',
-              caption: 'Desktop Robotic Arm Platform (Shared Team Photo)',
+              caption: 'Desktop Robotic Arm Platform',
               contain: false
             },
             {
               type: 'image',
               src: 'assets/teledyne-xy-stage-cad.png',
-              caption: 'XY Stage Fixture Assembly CAD (Shared Team Render)',
+              caption: 'XY Stage Fixture Assembly CAD',
               contain: true
             },
             {
               type: 'image',
               src: 'assets/teledyne-vision-diagram.png',
-              caption: 'Two-Step Vision Alignment Workflow (Shared Diagram)',
+              caption: 'Two-Step Vision Alignment Workflow',
               contain: true
             },
             {
-              type: 'placeholder',
-              title: 'Epoxy Dispensing Fixture / Test',
-              path: 'assets/teledyne-fixture.jpg · 16:10'
+              type: 'video-link',
+              thumb: 'assets/teledyne-vacuum-thumb.jpg',
+              url: 'https://www.youtube.com/watch?v=IKLXsZwzbGA',
+              caption: 'Prototype E1: Vacuum Gripper Pickup Demo'
+            },
+            {
+              type: 'video',
+              src: 'assets/teledyne-fiducial-demo.mp4',
+              caption: 'Prototype V0: OpenCV Fiducial Detection & Alignment Tracking'
+            },
+            {
+              type: 'video',
+              src: 'assets/teledyne-robot-arm-demo.mp4',
+              caption: 'Robot Arm Pick-and-Place Motion Demo'
             }
           ]
         },
@@ -2638,6 +2725,38 @@
               </div>
             `;
           }
+          if (item.type === 'video') {
+            return `
+              <div class="gallery-item ${item.fullWidth ? 'gallery-item--full' : ''}">
+                <div class="gallery-video-wrap">
+                  <video class="gallery-video" src="${escapeHtml(item.src)}" controls playsinline preload="metadata" aria-label="${escapeHtml(item.caption)}"></video>
+                </div>
+                <div class="gallery-caption">
+                  <span>${escapeHtml(item.caption)}</span>
+                  <span style="color:var(--cyan);">MP4</span>
+                </div>
+              </div>
+            `;
+          }
+          if (item.type === 'video-link') {
+            return `
+              <div class="gallery-item ${item.fullWidth ? 'gallery-item--full' : ''}">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="gallery-video-link" aria-label="Watch video: ${escapeHtml(item.caption)}">
+                  <img src="${escapeHtml(item.thumb)}" alt="${escapeHtml(item.caption)}">
+                  <span class="gallery-video-badge">YouTube</span>
+                  <span class="gallery-play-btn" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                  </span>
+                </a>
+                <div class="gallery-caption">
+                  <span>${escapeHtml(item.caption)}</span>
+                  <span>&nearr;</span>
+                </div>
+              </div>
+            `;
+          }
           return `
             <div class="gallery-item ${item.fullWidth ? 'gallery-item--full' : ''}">
               <div class="gallery-thumb ${item.contain ? 'gallery-thumb--contain' : ''}" role="button" tabindex="0" data-lightbox-src="${escapeHtml(item.src)}" data-lightbox-caption="${escapeHtml(item.caption)}" aria-label="View full size: ${escapeHtml(item.caption)}">
@@ -2685,7 +2804,7 @@
           <div class="modal-card">
             <h3 class="modal-card-title">
               Documentation &amp; Media
-              <small>Click any image to inspect full size</small>
+              <small>Click any image to zoom · Play videos inline</small>
             </h3>
             <div class="gallery-grid">${galleryHtml}</div>
           </div>
@@ -2721,6 +2840,7 @@
       }
 
       function closeProjectModal() {
+        modalContent.querySelectorAll('video').forEach(v => v.pause());
         projectModal.classList.remove('open');
         projectModal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
