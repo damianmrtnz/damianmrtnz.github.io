@@ -1637,7 +1637,7 @@
     }
 
     .gallery-item--full .gallery-thumb {
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 1.87 / 1;
     }
 
     .gallery-thumb {
@@ -1650,7 +1650,7 @@
 
     .gallery-thumb--contain {
       background: radial-gradient(circle at center, #1f2937 0%, #0f1520 100%);
-      padding: 14px;
+      padding: 8px;
     }
 
     .gallery-thumb img {
@@ -2386,7 +2386,8 @@
               type: 'image',
               src: 'assets/gaucho-racing-cover.png',
               caption: 'Gaucho Racing #104 · Team Car',
-              contain: true
+              contain: false,
+              fullWidth: true
             },
             {
               type: 'image',
@@ -2398,8 +2399,7 @@
               type: 'image',
               src: 'assets/gr26-ansys-thermal.png',
               caption: 'ANSYS Thermal Simulation — Battery Cell Array (35.3–53.8 °C)',
-              contain: true,
-              fullWidth: true
+              contain: true
             },
             {
               type: 'image',
